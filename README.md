@@ -301,3 +301,14 @@ NOTE2: Run `Developer: Reload Window` in VSCode to apply the changes.
   --animate-spin-slow: spin 2s linear infinite;
 }
 ```
+
+## add files
+
+- src/components/
+  - layout.tsx
+- public/
+  - favicon.png
+  - icon.png
+  - splash.png
+  - manifest.json
+  - `trash favicon.ico, logo192.png, logo512.png, robots.txt`
