@@ -312,3 +312,9 @@ NOTE2: Run `Developer: Reload Window` in VSCode to apply the changes.
   - splash.png
   - manifest.json
   - `trash favicon.ico, logo192.png, logo512.png, robots.txt`
+
+## project specific changes
+
+- `manifest.json` - update `name` and `short_name`
+- replace `src/routes/__root.tsx` and update `DEFAULT_TITLE`
+- `package.json` - update port in `dev` script
