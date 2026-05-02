@@ -1,4 +1,4 @@
-Welcome to your new TanStack Start app! 
+Welcome to your new TanStack Start app!
 
 # Getting Started
 
@@ -40,7 +40,6 @@ If you prefer not to use Tailwind CSS:
 
 ## Linting & Formatting
 
-
 This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
 
 ```bash
@@ -48,8 +47,6 @@ pnpm lint
 pnpm format
 pnpm check
 ```
-
-
 
 ## Routing
 
@@ -68,7 +65,7 @@ Now that you have two routes you can use a `Link` component to navigate between 
 To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
 
 ```tsx
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router'
 ```
 
 Then anywhere in your JSX you can use it like so:
@@ -136,11 +133,11 @@ const getServerTime = createServerFn({
 // Use in a component
 function MyComponent() {
   const [time, setTime] = useState('')
-  
+
   useEffect(() => {
     getServerTime().then(setTime)
   }, [])
-  
+
   return <div>Server time: {time}</div>
 }
 ```
@@ -202,3 +199,53 @@ Files prefixed with `demo` can be safely deleted. They are there to provide a st
 You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
 
 For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+
+## b4-start-app
+
+```bash
+pnpm create @tanstack/start@latest b4-start-app
+
+# todo
+# maybe use this instead?
+npx @tanstack/cli create $APP_NAME
+```
+
+```bash
+pnpm create @tanstack/start@latest b4-start-app
+
+┌  Let's configure your TanStack Start application
+│
+◇  Select framework:
+│  React
+│
+◇  Select toolchain
+│  ESLint
+│
+◇  Select deployment adapter:
+│  Nitro (agnostic)
+│
+◇  Would you like to include demo/example pages?
+│  No
+│
+◇  Keyboard Shortcuts ────────────────────────────────────────────────╮
+│                                                                     │
+│  Use ↑/↓ to navigate • Space to select/deselect • Enter to confirm  │
+│                                                                     │
+├─────────────────────────────────────────────────────────────────────╯
+│
+◇  What add-ons would you like for your project? (Space to toggle, Enter to confirm)
+│  none
+│
+◇  Would you like to initialize a new git repository?
+│  No
+│
+◇  Installed dependencies
+│
+└  Your TanStack Start app is ready in 'b4-start-app'.
+
+Use the following commands to start your app:
+% cd b4-start-app
+% pnpm dev
+
+Please read the README.md file for information on testing, styling, adding routes, etc.
+```
