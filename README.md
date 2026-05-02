@@ -71,7 +71,7 @@ import { Link } from '@tanstack/react-router'
 Then anywhere in your JSX you can use it like so:
 
 ```tsx
-<Link to="/about">About</Link>
+<Link to='/about'>About</Link>
 ```
 
 This will create a link that will navigate to the `/about` route.
@@ -96,15 +96,15 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: ({ children }) => (
-    <html lang="en">
+    <html lang='en'>
       <head>
         <HeadContent />
       </head>
       <body>
         <header>
           <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
+            <Link to='/'>Home</Link>
+            <Link to='/about'>About</Link>
           </nav>
         </header>
         {children}
@@ -180,7 +180,7 @@ function PeopleComponent() {
   const data = Route.useLoaderData()
   return (
     <ul>
-      {data.results.map((person) => (
+      {data.results.map(person => (
         <li key={person.name}>{person.name}</li>
       ))}
     </ul>
@@ -200,7 +200,7 @@ You can learn more about all of the offerings from TanStack in the [TanStack doc
 
 For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
 
-## b4-start-app
+## create b4-start-app
 
 ```bash
 pnpm create @tanstack/start@latest b4-start-app
@@ -249,3 +249,26 @@ Use the following commands to start your app:
 
 Please read the README.md file for information on testing, styling, adding routes, etc.
 ```
+
+## update existing files
+
+### `prettier.config.js`
+
+```js
+/** @type {import('prettier').Config & import('prettier-plugin-tailwindcss').PluginOptions} */
+const config = {
+  plugins: ['prettier-plugin-tailwindcss'],
+  singleQuote: true,
+  jsxSingleQuote: true,
+  printWidth: 80,
+  trailingComma: 'es5',
+  arrowParens: 'avoid',
+  endOfLine: 'auto',
+  semi: false,
+}
+
+export default config
+```
+
+NOTE1: You may need to install `prettier-plugin-tailwindcss` to get the formatting to work.
+NOTE2: Run `Developer: Reload Window` in VSCode to apply the changes.
