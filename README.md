@@ -318,3 +318,4 @@ NOTE2: Run `Developer: Reload Window` in VSCode to apply the changes.
 - `manifest.json` - update `name` and `short_name`
 - replace `src/routes/__root.tsx` and update `DEFAULT_TITLE`
 - `package.json` - update port in `dev` script
+- `src/routes/index.tsx` - update homepage
