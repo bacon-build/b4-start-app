@@ -203,11 +203,7 @@ For TanStack Start specific documentation, visit [TanStack Start](https://tansta
 ## create b4-start-app
 
 ```bash
-pnpm create @tanstack/start@latest b4-start-app
-
-# todo
-# maybe use this instead?
-npx @tanstack/cli create $APP_NAME
+pnpx @tanstack/cli create $APP_NAME
 ```
 
 ```bash
@@ -217,6 +213,9 @@ pnpm create @tanstack/start@latest b4-start-app
 │
 ◇  Select framework:
 │  React
+│
+◇  Select build tool:
+│  Vite
 │
 ◇  Select toolchain
 │  ESLint
@@ -234,17 +233,47 @@ pnpm create @tanstack/start@latest b4-start-app
 ├─────────────────────────────────────────────────────────────────────╯
 │
 ◇  What add-ons would you like for your project? (Space to toggle, Enter to confirm)
-│  none
+│  Clerk, Drizzle, tRPC
+│
+◇  Drizzle: Database Provider
+│  PostgreSQL
+│
+◇  Enter VITE_CLERK_PUBLISHABLE_KEY (Clerk publishable key)
+│  XXX
+│
+◇  Enter CLERK_SECRET_KEY (Clerk secret key)
+│  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪
 │
 ◇  Would you like to initialize a new git repository?
 │  No
 │
+●  About to create:
+│
+│    Project:         sz
+│    Location:        /Users/daniel/dev/$APP_NAME
+│    Framework:       React
+│    Build tool:      Vite
+│    Mode:            file-router
+│    Package manager: pnpm
+│
+│    Auth:            Clerk
+│    ORM:             Drizzle
+│    Deploy:          Nitro (agnostic)
+│    Other add-ons:   ESLint, tRPC, Query
+│
+│    Initialize git:  no
+│    Install deps:    yes
+│    Agent skills:    yes
+│
+◇  Continue with these settings?
+│  Yes
+│
 ◇  Installed dependencies
 │
-└  Your TanStack Start app is ready in 'b4-start-app'.
+└  Your TanStack Start app is ready in $APP_NAME.
 
 Use the following commands to start your app:
-% cd b4-start-app
+% cd $APP_NAME
 % pnpm dev
 
 Please read the README.md file for information on testing, styling, adding routes, etc.
@@ -253,6 +282,20 @@ Please read the README.md file for information on testing, styling, adding route
 ## update existing files
 
 ### `prettier.config.js`
+
+```js
+// original
+//  @ts-check
+
+/** @type {import('prettier').Config} */
+const config = {
+  semi: false,
+  singleQuote: true,
+  trailingComma: 'all',
+}
+
+export default config
+```
 
 ```js
 /** @type {import('prettier').Config & import('prettier-plugin-tailwindcss').PluginOptions} */
@@ -270,7 +313,7 @@ const config = {
 export default config
 ```
 
-NOTE1: You may need to install `prettier-plugin-tailwindcss` to get the formatting to work.
+NOTE1: You may need to install `prettier-plugin-tailwindcss` via `pnpm i -D prettier-plugin-tailwindcss` to get the formatting to work.
 NOTE2: Run `Developer: Reload Window` in VSCode to apply the changes.
 
 ### `src/styles.css`
@@ -305,17 +348,30 @@ NOTE2: Run `Developer: Reload Window` in VSCode to apply the changes.
 ## add files
 
 - src/components/
-  - layout.tsx
+  - layout.tsx, shell.tsx
+  - `cp -r ~/dev/b4-start-app/src/components src`
 - public/
+  - `trash public/*`
   - favicon.png
   - icon.png
   - splash.png
   - manifest.json
-  - `trash favicon.ico, logo192.png, logo512.png, robots.txt`
+  - `cp -r ~/dev/b4-start-app/public/* public/`
+- `cp -r ~/dev/b4-start-app/.vscode/settings.json .vscode`
+- replace `src/routes/__root.tsx`
+
+```bash
+mkdir src/components
+cp -r ~/dev/b4-start-app/src/components src
+trash public/*
+cp -r ~/dev/b4-start-app/public/* public/
+cp -r ~/dev/b4-start-app/.vscode/settings.json .vscode
+cp -r ~/dev/b4-start-app/src/routes/__root.tsx src/routes/__root.tsx
+```
 
 ## project specific changes
 
 - `manifest.json` - update `name` and `short_name`
-- replace `src/routes/__root.tsx` and update `DEFAULT_TITLE`
+- `src/routes/__root.tsx` - update `DEFAULT_TITLE`
 - `package.json` - update port in `dev` script
 - `src/routes/index.tsx` - update homepage
