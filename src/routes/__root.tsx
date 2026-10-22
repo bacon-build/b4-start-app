@@ -1,10 +1,23 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+// import { createRootRouteWithContext } from '@tanstack/react-router' // uncomment if tRPC added
+import { createRootRoute } from '@tanstack/react-router'
 
 import appCss from '../styles.css?url'
-import Layout from '@/components/layout'
+
+// import type { QueryClient } from '@tanstack/react-query'
+
+// import type { TRPCRouter } from '@/integrations/trpc/router'
+// import type { TRPCOptionsProxy } from '@trpc/tanstack-react-query'
+import Shell from '@/components/shell'
+
+// interface MyRouterContext {
+//   queryClient: QueryClient
+
+//   trpc: TRPCOptionsProxy<TRPCRouter>
+// }
 
 const DEFAULT_TITLE = 'b4'
 
+// export const Route = createRootRouteWithContext<MyRouterContext>()({
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -26,23 +39,5 @@ export const Route = createRootRoute({
       },
     ],
   }),
-  shellComponent: RootDocument,
+  shellComponent: Shell,
 })
-
-function RootDocument({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang='en'>
-      <head>
-        <HeadContent />
-        <link rel='manifest' href='/manifest.json' />
-        <link rel='icon' type='image/x-icon' href='/favicon.png' />
-        <link rel='shortcut icon' type='image/x-icon' href='/favicon.png' />
-        <link rel='apple-touch-icon' href='/icon.png' />
-      </head>
-      <body>
-        <Layout>{children}</Layout>
-        <Scripts />
-      </body>
-    </html>
-  )
-}
