@@ -375,3 +375,9 @@ cp -r ~/dev/b4-start-app/src/routes/__root.tsx src/routes/__root.tsx
 - `src/routes/__root.tsx` - update `DEFAULT_TITLE`
 - `package.json` - update port in `dev` script
 - `src/routes/index.tsx` - update homepage
+
+## create b4-start-app using ai
+
+- [SKILL.md](.opencode/skills/b4-start-bootstrap/SKILL.md) — the agent skill/runbook.
+- [b4-start-bootstrap-prompt.md](docs/b4-start-bootstrap-prompt.md) — paste this into the agent after `@tanstack/cli create`.
+- [bootstrap-b4-app.mjs](scripts/bootstrap-b4-app.mjs) — performs the copies/edits, cleans demo files, installs the Tailwind Prettier plugin, formats, and with `--verify` runs lint/check/build.
