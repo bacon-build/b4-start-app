@@ -15,10 +15,31 @@ Collect or infer these before starting:
 - `TITLE` — human-readable app title, e.g. `B4`. If the user does not specify
   one, use the project directory name.
 - `SHORT_NAME` — PWA manifest short name. Defaults to `TITLE`.
-- `PORT` — dev server port. Defaults to `2472`. Ask if another app already
-  uses that port.
+- `PORT` — dev server port. Derive it from the app name (the project directory
+  name) using the T9 phone-keypad mapping from the port project
+  (`https://github.com/b4conjuice/port`, `src/lib/getPort.ts`), then confirm the
+  result with the user before applying
+  it. Details in **Deriving `PORT`** below.
 
 If the user already supplied these, do not ask again.
+
+## Deriving `PORT`
+
+Use the same T9 mapping as the port project's
+`https://github.com/b4conjuice/port/blob/main/src/lib/getPort.ts`:
+
+1. Lowercase the app name.
+2. Map each letter to its phone-keypad digit:
+   `a b c`→2, `d e f`→3, `g h i`→4, `j k l`→5, `m n o`→6, `p q r s`→7,
+   `t u v`→8, `w x y z`→9.
+3. Keep digits as-is and drop every other character (hyphens, spaces, etc.).
+4. Concatenate the digits — that is the port.
+
+For example, `slop` → `s l o p` → `7 5 6 7` → `7567`.
+
+Confirm the derived port with the user before using it. If the result is not a
+valid TCP port (1–65535), is privileged (<1024), or another app already uses it,
+ask the user for a port instead. Do not fall back to `2472`.
 
 ## Preferred path
 

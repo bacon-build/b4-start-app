@@ -24,11 +24,14 @@ node "$HOME/dev/b4-start-app/scripts/bootstrap-b4-app.mjs" \
   --app-dir . \
   --title "APP_TITLE" \
   --short-name "SHORT_NAME" \
-  --port 2472
+  --port "$PORT"
 ```
 
-Ask me for `APP_TITLE`, `SHORT_NAME`, and `PORT` if I did not provide them.
-Otherwise use the title defaults from the skill and port `2472`.
+Ask me for `APP_TITLE` and `SHORT_NAME` if I did not provide them. Derive `PORT`
+from the project directory name with the T9 mapping from the port project
+(https://github.com/b4conjuice/port, `src/lib/getPort.ts`) and confirm it with
+me before applying; do not default to `2472`. Pass the confirmed port explicitly
+with `--port`.
 
 After the script finishes:
 

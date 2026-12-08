@@ -36,7 +36,43 @@ if (appDir === sourceRoot) {
 const appName = path.basename(appDir)
 const title = values.title ?? appName
 const shortName = values['short-name'] ?? title
-const port = values.port ?? '2472'
+
+const T9_DIGITS = {
+  a: '2',
+  b: '2',
+  c: '2',
+  d: '3',
+  e: '3',
+  f: '3',
+  g: '4',
+  h: '4',
+  i: '4',
+  j: '5',
+  k: '5',
+  l: '5',
+  m: '6',
+  n: '6',
+  o: '6',
+  p: '7',
+  q: '7',
+  r: '7',
+  s: '7',
+  t: '8',
+  u: '8',
+  v: '8',
+  w: '9',
+  x: '9',
+  y: '9',
+  z: '9',
+}
+
+function derivePort(name) {
+  return [...name.toLowerCase()]
+    .map(char => (/[0-9]/.test(char) ? char : (T9_DIGITS[char] ?? '')))
+    .join('')
+}
+
+const port = values.port ?? derivePort(appName)
 
 function fail(message) {
   console.error(`\nError: ${message}`)
@@ -108,6 +144,26 @@ function main() {
   if (!fs.existsSync(path.join(appDir, 'src', 'routes', '__root.tsx'))) {
     fail(
       `No src/routes/__root.tsx found in ${appDir}. Run this after creating the TanStack Start app.`
+    )
+  }
+
+  const portNumber = Number(port)
+  const derived = values.port === undefined
+  if (
+    !/^\d+$/.test(port) ||
+    (port.length > 1 && port.startsWith('0')) ||
+    portNumber < 1 ||
+    portNumber > 65535
+  ) {
+    fail(
+      derived
+        ? `Could not derive a valid dev port from app name "${appName}" (got "${port}"). Pass --port explicitly.`
+        : `Invalid --port "${port}". Use a TCP port between 1 and 65535.`
+    )
+  }
+  if (derived && portNumber < 1024) {
+    console.warn(
+      `\nWarning: derived port ${portNumber} is privileged (<1024); binding it may require elevated permissions. Pass --port to override.`
     )
   }
 
